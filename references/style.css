@@ -1,0 +1,96 @@
+/* 문제 해설 (고졸판) — build_problem.py 가 이 파일을 통째로 <style> 안에 넣는다. */
+
+:root{
+  --bg:#f7f7f5; --card:#fff; --ink:#1c1c1a; --dim:#5f5f58; --line:#e3e2dd;
+  --accent:#1b4d8f; --accent-soft:#e8f0fa;
+  --warn:#a8320f; --warn-soft:#fdeee9;
+  --good:#1d6b45; --good-soft:#e6f3ec;
+  --gold:#8a6100; --gold-soft:#fdf4e0;
+  --code:#f0efeb;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#16171a; --card:#1e2024; --ink:#e8e8e4; --dim:#a3a39c; --line:#31343a;
+  --accent:#7fb0ea; --accent-soft:#1c2a3d;
+  --warn:#f0866a; --warn-soft:#3a2019;
+  --good:#7fd0a4; --good-soft:#172f23;
+  --gold:#e0b458; --gold-soft:#332a15;
+  --code:#25282d;
+}}
+:root[data-theme="dark"]{
+  --bg:#16171a; --card:#1e2024; --ink:#e8e8e4; --dim:#a3a39c; --line:#31343a;
+  --accent:#7fb0ea; --accent-soft:#1c2a3d;
+  --warn:#f0866a; --warn-soft:#3a2019;
+  --good:#7fd0a4; --good-soft:#172f23;
+  --gold:#e0b458; --gold-soft:#332a15;
+  --code:#25282d;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  font-size:16px;line-height:1.78;letter-spacing:-.005em}
+.wrap{max-width:900px;margin:0 auto;padding:44px 20px 100px}
+header{border-bottom:3px solid var(--accent);padding-bottom:20px;margin-bottom:8px}
+.kicker{font-size:.78rem;letter-spacing:.14em;color:var(--accent);font-weight:700;margin-bottom:8px}
+h1{font-size:1.9rem;line-height:1.3;margin:0 0 8px;letter-spacing:-.02em}
+.sub{color:var(--dim);font-size:.93rem;margin:0}
+h2{font-size:1.26rem;margin:54px 0 4px;letter-spacing:-.015em;display:flex;align-items:baseline;gap:10px}
+h2 .n{font-size:.7rem;font-weight:700;color:#fff;background:var(--accent);
+  border-radius:5px;padding:3px 8px;flex:none;letter-spacing:.04em}
+h2.q .n{background:var(--gold)}
+.lead{color:var(--dim);font-size:.92rem;margin:0 0 18px}
+h3{font-size:1.03rem;margin:26px 0 8px}
+p{margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:16px 0}
+.eq{background:var(--code);border-radius:9px;padding:14px 18px;margin:14px 0;
+  font-family:"Cambria Math","Times New Roman",Georgia,serif;font-size:1.1rem;
+  text-align:center;overflow-x:auto;line-height:2.1}
+.eq.big{font-size:1.25rem}
+.eq small{font-family:inherit;font-size:.72rem;color:var(--dim);display:block;margin-top:6px;letter-spacing:0}
+.ans{background:var(--good-soft);border:2px solid var(--good);border-radius:10px;
+  padding:16px 18px;margin:16px 0;text-align:center;
+  font-family:"Cambria Math",Georgia,serif;font-size:1.22rem;line-height:2}
+.ans .lbl{display:block;font-family:inherit;font-size:.72rem;font-weight:700;
+  color:var(--good);letter-spacing:.1em;margin-bottom:4px}
+code{background:var(--code);border-radius:4px;padding:1px 6px;font-size:.92em;
+  font-family:"Cambria Math",Consolas,monospace}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:.92rem}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+th{background:var(--accent-soft);font-weight:700;white-space:nowrap}
+td.f{font-family:"Cambria Math",Georgia,serif;white-space:nowrap}
+.box{border-left:4px solid var(--accent);background:var(--accent-soft);
+  padding:14px 18px;border-radius:0 9px 9px 0;margin:16px 0}
+.box.warn{border-left-color:var(--warn);background:var(--warn-soft)}
+.box.good{border-left-color:var(--good);background:var(--good-soft)}
+.box.gold{border-left-color:var(--gold);background:var(--gold-soft)}
+.box .t{font-weight:700;margin-bottom:5px;font-size:.94rem}
+.box.warn .t{color:var(--warn)} .box.good .t{color:var(--good)} .box.gold .t{color:var(--gold)}
+ul,ol{margin:0 0 14px;padding-left:1.35em} li{margin-bottom:7px}
+.slide{display:inline-block;font-size:.72rem;font-weight:700;padding:2px 9px;
+  border-radius:20px;background:var(--gold-soft);color:var(--gold);
+  border:1px solid var(--gold);margin:0 4px}
+.qbox{background:var(--card);border:2px solid var(--gold);border-radius:12px;
+  padding:18px 20px;margin:18px 0}
+.qbox .en{font-family:Georgia,"Times New Roman",serif;font-size:.97rem;
+  color:var(--ink);margin-bottom:12px;line-height:1.7}
+.qbox .ko{border-top:1px dashed var(--line);padding-top:12px;font-size:.95rem;color:var(--dim)}
+.step{counter-reset:none;margin:18px 0}
+.step .h{display:flex;align-items:center;gap:10px;font-weight:700;margin-bottom:8px}
+.step .h i{font-style:normal;font-size:.74rem;color:#fff;background:var(--accent);
+  border-radius:50%;width:22px;height:22px;display:inline-flex;align-items:center;
+  justify-content:center;flex:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:16px 0}
+.grid .card{margin:0}
+.strike{text-decoration:line-through;color:var(--warn);opacity:.7}
+.chk{list-style:none;padding-left:0}
+.chk li{padding-left:28px;position:relative}
+.chk li::before{content:"☐";position:absolute;left:4px;color:var(--accent);font-size:1.1rem}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 22px;margin:22px 0 8px}
+.toc ol{margin:0;padding-left:1.3em;columns:2;column-gap:28px}
+.toc li{margin-bottom:4px;font-size:.91rem}
+.toc a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+.toc a:hover{border-bottom-color:var(--accent);color:var(--accent)}
+hr{border:0;border-top:1px solid var(--line);margin:40px 0}
+footer{margin-top:60px;padding-top:20px;border-top:1px solid var(--line);color:var(--dim);font-size:.85rem}
+@media (max-width:560px){.toc ol{columns:1} h1{font-size:1.5rem} .wrap{padding:30px 15px 60px}}
+@media print{body{background:#fff} .card,.box,.qbox{break-inside:avoid}}
